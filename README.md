@@ -37,8 +37,3 @@ Les réponses passent par un ack : `{ ok: true, data }` ou `{ ok: false, error }
 | `admin:rooms` | serveur → animateur | `[{ room, current }]` |
 | `poll:open` | client → serveur | `{ room, question, choices }` + ack |
 | `poll:close` | client → serveur | `room` + ack |
-
-## Avancement
-
-- Fait : F1 à F10
-- Non fait : B1, B2, B3, B4
