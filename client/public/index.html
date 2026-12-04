@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sondage en direct · Participant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Sondage en direct</div>
+    <div class="who hidden" id="who">
+      <span>Connecté : <strong id="me"></strong></span>
+      <button class="ghost" id="logout" type="button">Quitter</button>
+    </div>
+  </header>
+  <div class="banner hidden" id="offline" role="alert">Connexion perdue… reconnexion en cours</div>
+
+  <!-- Connexion -->
+  <section class="card login" id="login-view">
+    <h2>Rejoindre le salon</h2>
+    <p class="muted">Choisissez un pseudo pour participer aux sondages.</p>
+    <form id="login-form">
+      <label for="pseudo">Pseudo</label>
+      <input id="pseudo" name="pseudo" maxlength="20" autocomplete="nickname" autofocus />
+      <div style="margin-top:14px"><button type="submit">Se connecter</button></div>
+    </form>
+    <div id="login-error" style="margin-top:12px"></div>
+  </section>
+
+  <!-- Application -->
+  <main class="hidden" id="app-view">
+    <section class="card">
+      <h2>Salles</h2>
+      <div class="rooms" id="rooms"></div>
+      <div class="row" style="margin-top:10px">
+        <p class="muted" id="room-status" style="margin:0">Vous n'êtes dans aucune salle.</p>
+        <button class="secondary hidden" id="leave" type="button" style="flex:0 0 auto">Quitter la salle</button>
+      </div>
+    </section>
+
+    <div id="flash"></div>
+
+    <section class="card hidden" id="poll-card" aria-live="polite">
+      <div class="row" style="justify-content:space-between">
+        <div id="poll-badges" style="flex:0 0 auto"></div>
+      </div>
+      <p class="question" id="poll-question"></p>
+      <div class="choices" id="poll-choices"></div>
+      <div id="poll-results"></div>
+      <p class="muted" id="poll-total"></p>
+    </section>
+
+    <section class="card hidden" id="no-poll">
+      <p class="muted" style="margin:0">Aucun sondage pour le moment dans cette salle.</p>
+    </section>
+
+    <section class="card hidden" id="members-card">
+      <h2>Présents dans la salle <span class="muted" id="members-count"></span></h2>
+      <ul class="members" id="members"></ul>
+    </section>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/participant.js"></script>
+</body>
+</html>

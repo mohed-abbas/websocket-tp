@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sondage en direct · Animateur</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> Espace animateur</div>
+    <div class="who hidden" id="who">
+      <span>Animateur connecté</span>
+      <button class="ghost" id="logout" type="button">Déconnexion</button>
+    </div>
+  </header>
+  <div class="banner hidden" id="offline" role="alert">Connexion perdue… reconnexion en cours</div>
+
+  <!-- Accès par token (F4) -->
+  <section class="card login" id="login-view">
+    <h2>Accès animateur</h2>
+    <p class="muted">Saisissez le token animateur.</p>
+    <form id="login-form">
+      <label for="token">Token</label>
+      <input id="token" type="password" autocomplete="off" autofocus />
+      <div style="margin-top:14px"><button type="submit">Entrer</button></div>
+    </form>
+    <div id="login-error" style="margin-top:12px"></div>
+  </section>
+
+  <main class="hidden" id="app-view">
+    <div class="grid-rooms">
+      <!-- F5 -->
+      <section class="card">
+        <h2>Ouvrir un sondage</h2>
+        <form id="open-form">
+          <label for="open-room">Salle</label>
+          <select id="open-room"></select>
+          <label for="question">Question</label>
+          <input id="question" maxlength="200" placeholder="Quel sujet pour la prochaine conférence ?" />
+          <label>Choix (2 à 4)</label>
+          <div style="display:grid;gap:6px">
+            <input class="choice" placeholder="Choix 1" maxlength="80" aria-label="Choix 1" />
+            <input class="choice" placeholder="Choix 2" maxlength="80" aria-label="Choix 2" />
+            <input class="choice" placeholder="Choix 3 (optionnel)" maxlength="80" aria-label="Choix 3" />
+            <input class="choice" placeholder="Choix 4 (optionnel)" maxlength="80" aria-label="Choix 4" />
+          </div>
+          <div style="margin-top:14px"><button type="submit">Ouvrir le sondage</button></div>
+        </form>
+        <div id="open-flash" style="margin-top:12px"></div>
+      </section>
+
+    </div>
+
+    <div id="close-flash"></div>
+
+    <!-- F9 : résultats en direct de chaque salle -->
+    <div class="grid-rooms" id="rooms"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
